@@ -35,8 +35,11 @@ is disabled. **Confirm** maps the same directory again when Chrome's name
 or account has changed. A deleted Chrome profile has no confirm: pick
 another.
 
-The Setup screen's **chrome profiles** row reports the same state for every
-profile at once.
+The Setup screen's **Chrome profiles** row reports the same state for every
+profile at once. Its **Map Chrome profiles** button lists each Blowhorn
+profile without a mapping, with a **Map** button beside its name and, under
+the name, the Chrome profile it would map to: the folder, the name Chrome
+shows and the signed-in account. Press **Map** to map that one.
 
 ## Open the mapped profile
 
@@ -86,7 +89,10 @@ when you're signed in there, writes the mapping with the same checks as
 `blowhorn chrome map`, and links each account it found to the profile in
 your account, named for its username. A LinkedIn sign-in with no saved
 username is not linked here; the session check can link it later. The profile's
-handles come from those accounts. A Chrome profile you mark not in use is recorded
+handles come from those accounts. If an X session is signed in but its profile has no
+recorded X handle or account ID, use **Confirm troops** to link the intended account.
+A generic X home address is not an account link, and checking sessions alone does not
+add the missing link. A Chrome profile you mark not in use is recorded
 that way and unmapped on this computer; the Blowhorn profile and its
 credentials stay, and a run of every profile skips it. A profile you had
 already excluded stays excluded. Marking it in use again removes that skip
@@ -104,7 +110,11 @@ which may not be the account signed in now. "Couldn't read the sign-in in
 Chrome." means Blowhorn could not open that profile's cookie file, so it does
 not know whether the profile is signed in; wait a moment and choose
 **Discover** again. Nothing about that sign-in is saved to your Blowhorn account
-until it can be read.
+until it can be read. "Couldn't read the saved logins in Chrome." means
+Blowhorn could not open that profile's saved logins (Google Chrome holds them
+locked while the profile is open), so it does not know whether a username is
+saved there. Whether the profile is signed in is read from the cookie file, as
+above.
 
 Bluesky and GitHub start off, because Blowhorn can't post there with a
 saved login alone. Turn one on and its row asks for an app password
@@ -188,6 +198,15 @@ The **directory** column is the name a mapping records, exactly as printed.
 Chrome silently creates a new, empty profile for any directory name it does
 not know, so `blowhorn chrome map` refuses a directory that is not in this
 list rather than recording it.
+
+A mapping whose directory Chrome no longer lists - after you switch Chrome
+data directories, or delete a Chrome profile - is named after the list as a
+stale mapping, with the profile and platforms it belongs to and the exact
+`blowhorn chrome unmap <profile> "<directory>"` command that removes it.
+Nothing is removed silently: a run that would use a stale mapping refuses by
+name, names the mappings that still hold, and gives that unmap command, so
+clearing one stale mapping never needs `--replace` and never drops the
+mappings that still hold.
 
 ## Let Blowhorn propose a mapping
 
@@ -283,7 +302,9 @@ blowhorn chrome map ada 'Profile 7' --for linkedin,slack  # Work: LinkedIn and S
 A run uses the Chrome profile mapped `--for` its platform; else the only one;
 else the one mapped with no `--for` (or `--default`). Otherwise it stops and
 names the command that chooses one. Naming a platform with `--for` moves it
-off the profile's other mappings on that computer. A
+off the profile's other mappings on that computer, and `--for` replaces
+the list: a platform the directory had and the new list leaves out is no longer
+chosen for it, which `chrome map` and its `--dry-run` name. A
 directory still held by a profile you have since deleted is released the
 moment you map another profile to it; the command says so.
 
@@ -307,7 +328,7 @@ identity no longer holds, why:
 | --- | --- | --- |
 | `Profile 2` | mapped, and the name and account Chrome shows still match the ones recorded | nothing |
 | `Profile 5 (drift)` | Chrome now shows a different display name or signed-in account for that directory | check the profile in Chrome, then `blowhorn chrome map grace 'Profile 5'` to confirm the new identity |
-| `Profile 5 (missing)` | Chrome no longer has that directory | `blowhorn chrome profiles`, then map the profile again |
+| `Profile 5 (missing)` | Chrome no longer has that directory | `blowhorn chrome profiles` names it as a stale mapping with its exact `blowhorn chrome unmap` command; remove it, or map the profile to a directory Chrome still lists |
 | `Profile 5 (unknown)` | Chrome's profile list could not be read, so the identity cannot be checked | `blowhorn chrome status`, then fix what it names |
 | `-` | no mapping on this computer | `blowhorn chrome map <profile> <directory>` |
 

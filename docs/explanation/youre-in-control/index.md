@@ -1,4 +1,4 @@
-# You're in control
+# You&#39;re in control
 
 
 > Every worry in one place: getting banned, posting by mistake, posting twice, embarrassing yourself, and AI running away. The controls that stop each one, and where they live.
@@ -59,9 +59,11 @@ stays queued for a later run; its other platforms are not affected. The
 rule covers the API platforms (Slack, Bluesky, GitHub) as well as the
 browser ones.
 
-A queued Slack post whose session has expired is refreshed before the run
-takes the platform's lock, so the refresh -- which opens that same session
--- is never refused by the run's own lock. If you would rather let different
+A queued Slack post you run yourself whose session has expired is captured
+again, once, in the profile's own Chrome before the run takes the platform's
+lock, so the capture -- which opens that same session -- is never refused by
+the run's own lock. A scheduled run never opens a browser for it: the post
+fails and names `blowhorn profile auth --platform slack`. If you would rather let different
 profiles act on the same platform at once, set the option to `profile` in
 Posture or in `.blowhorn.yaml`, and the one-profile-one-platform rule above
 still holds either way. This behaviour lives in your rules of engagement
@@ -231,7 +233,7 @@ control](/docs/explanation/mcp-and-safety/#the-hosted-server)).
 | Rules of engagement (stored as the Risk Profile) | Pace, pointer movement, caps, spacing, quiet hours, outreach and how much runs at once, in one choice: Safety on, Weapons tight or Weapons free | Posture in the app, for everyone, each platform, each profile or one profile on one platform; `blowhorn risk set`; `defaults.risk_profile` | [Configuration](/docs/reference/configuration/#risk-profile-presets) |
 | Run size | Caps how many people a follow or accept run takes on, and how many jobs a pass runs | `--limit` on `follow`, `accept` and `schedule tick` | [CLI reference](/docs/reference/cli/) |
 | Excluded profiles | Leaves profiles out of `--profile all` | `--exclude`; `defaults.exclude`; Settings in the app | [Change your defaults](/docs/how-to/settings/defaults/) |
-| Rate caps | Built-in daily caps per action on every platform (2 Hacker News link submissions, 50 X posts, 400 X follows per profile a day), counted from your account's run ledger so they hold across computers; you can set lower caps of your own per platform and action, and for one profile only. X follows also pause at 15 in 15 minutes on the computer that runs them | Built in; your own in `defaults.caps` and a profile's `Daily Caps` attribute | [Platforms](/docs/reference/platforms/), [Configuration](/docs/reference/configuration/#daily-caps) |
+| Rate caps | Built-in daily caps per action on every platform (2 Hacker News link submissions, 50 X posts, 400 X follows per profile a day), counted from your account's run history together with this computer's own run record, so they hold across computers; when the history cannot be trusted, scheduled work waits and a run by hand is held; you can set lower caps of your own per platform and action, and for one profile only. X follows also pause at 15 in 15 minutes on the computer that runs them | Built in; your own in `defaults.caps` and a profile's `Daily Caps` attribute | [Platforms](/docs/reference/platforms/), [Configuration](/docs/reference/configuration/#daily-caps) |
 | No blind retries | Within a run, Blowhorn doesn't retry a failed post; it moves on to the next item. If a post goes out but Blowhorn can't record it, it stops that profile's queue rather than risk posting twice. Scheduled jobs only re-run a failure if you turn on retries, and they're off by default. | Built in; scheduled-job retries are opt-in | [How Blowhorn paces itself](/docs/explanation/reliability-and-anti-bot-design/) |
 | One automation per platform per profile | A second run for the same profile and platform on this computer is refused | Built in | [Chrome reference](/docs/reference/chrome/) |
 | One automation per platform across profiles | Only one run at a time uses a platform on this computer, whichever profile it is for | Built in (the default; your rules of engagement keep it under Safety on and Weapons tight, Weapons free loosens it, and `defaults.concurrency.per_platform` set to `profile` loosens it whatever the preset); Posture in the app | [Configuration](/docs/reference/configuration/) |

@@ -13,9 +13,12 @@ LinkedIn tiles count the page: total followers, new followers over 30
 days, impressions, and reactions, each read from the page's own
 analytics export during collection. LinkedIn collects for one profile
 at a time; a run asked for all profiles says so and collects none for
-LinkedIn. X and Bluesky append one follower and following trend activity
-each per run instead of tiles: two counts and a timestamp, growing the
-CSV history the report reads.
+LinkedIn. X and Bluesky each add one follower and following reading per
+run instead of tiles: two counts and a date, kept in your Blowhorn
+account so growth reads across runs. X's reading also grows the CSV
+history beside the exports. Bluesky's is read through Bluesky's API with
+the profile's app password, with no browser, and a profile that cannot
+sign in gets no reading rather than a zero one.
 
 `blowhorn analytics` collects into `data/analytics/` in the engine's folder
 (`~/Library/Application Support/Blowhorn/home` for the app, or a contributor's
@@ -30,10 +33,39 @@ screen states each number's freshness in its header for the same
 reason: a count without a date is decoration. Performance shows the period
 you pick, and a figure that was not taken says "not collected yet".
 
+A page's daily figures are measured the same way. Each row of the page's
+content export is one day: that day's impressions, clicks, reactions,
+comments and reposts, and the new-follower export adds the day's new
+followers. These are a day's own figures, so a period's total is the sum of
+its days, and Performance draws its impressions trend, its engagement and
+clicks figures and its "where it lands" card from them. They already count
+every post on the page, so a page with daily figures does not also take its
+posts' own readings; an account with none still takes those. Unique impressions
+are different: they count distinct people on one day, the same person can be
+counted again the next day, and adding days would overstate the audience.
+Nothing sums them: Performance shows them as **Reach**, the average of the
+days that were read, and with several accounts in view the average for one
+account. Reactions, comments, reposts and new followers are net of
+what was withdrawn that day, so a day can be below zero. A day no export
+covers has no row, and a cell the export left blank has no figure: neither is
+ever shown as zero. The engagement and click rates use only the days that
+have both sides, and a rate that nets out below zero reads 0%.
+
+A post's own figures are measured differently again. Each export is a
+reading of every post's running totals, so a post's figures for a period are
+its latest reading, never the sum of its readings, and a past period shows a
+post as it stood then. Performance ranks the top post and the best time to
+post on those latest readings. It counts as a post everything the page
+published in the period, including a post the export lists that was never
+queued in Blowhorn: that post has figures but no send time, so it can be the
+top post but takes no part in the best time. A post with no reading yet is
+still a post, and has no figures rather than zero ones.
+
 A dry run prints the tile shapes with no values, proving the shape of
 the read without touching a platform. Bluesky page-style tiles do not
-exist: Bluesky gives the trend activity, and asking the tiles for more
-would be inventing numbers the platform never showed.
+exist: Bluesky gives the follower and following totals, and asking the
+tiles for more would be inventing numbers the platform never showed.
+Two totals give a net change, never how many followed and how many left.
 
 An activity's result keeps the same line. Its delivery is measured: the
 recorded promotion stamp and link, and the run that ended just after the

@@ -1,6 +1,6 @@
 # YouTube: the feed that asks how it went
 
-> YouTube asks its viewers whether a video was worth their time. Make the one they're glad they watched.
+> YouTube asks its viewers whether a video was worth their time. Make the one they&#39;re glad they watched.
 
 
 ## How YouTube recommends
@@ -32,4 +32,5 @@ Once you turn on YouTube for a browser profile, Blowhorn runs these actions in y
 A scheduled run never comments, replies, likes or posts on the Posts tab. Each profile has daily ceilings, counted across every run that day: 3 uploads, 10 comments, 10 replies, 20 likes and 2 Posts tab posts. An activity past its ceiling waits for the next day.
 
 Further reading: [YouTube platform reference](/docs/reference/platforms/youtube/).
+
 

@@ -1,6 +1,6 @@
 # LinkedIn: the feed that counts the seconds
 
-> The Major's most decorated front, and his most crowded cemetery. LinkedIn tells you more about its feed than anyone. Listen.
+> The Major&#39;s most decorated front, and his most crowded cemetery. LinkedIn tells you more about its feed than anyone. Listen.
 
 
 ## Roll call of the fallen
@@ -67,4 +67,5 @@ These come from forums, analysts and our own scars. Nothing here comes from Link
 ## What Blowhorn does on LinkedIn
 
 Blowhorn posts, comments, reposts, invites people to a Page, connects, accepts invitations and withdraws stale ones, from your own browser ([Platforms](/docs/reference/platforms/)). It types at human pace, clicks once, never retries a public action on a guess and hands every CAPTCHA to you ([How Blowhorn paces itself](/docs/explanation/reliability-and-anti-bot-design/)). It always skips a flagged invitation. It can still be blocked. Use the [dry run](/docs/how-to/publish/post-content/) first, run LinkedIn slowly, and keep amplify to one personal profile.
+
 

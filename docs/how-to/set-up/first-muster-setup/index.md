@@ -1,7 +1,7 @@
 # Set up Blowhorn at first muster
 
 
-> What each step of the desktop app's first-muster setup does, and what it never does.
+> What each step of the desktop app&#39;s first-muster setup does, and what it never does.
 
 
 
@@ -14,7 +14,8 @@ Once you are signed in, you can also leave it with **Finish later**: that
 finishes setup only when everything setup needs is in place (you are signed
 in, the engine answers, and the extension is ready). Short of that, the
 wizard closes for this session and opens again the next time you open
-Blowhorn, with Home's **Finish setting up** naming what is left. The sign-in
+Blowhorn, with the line beside Home's **Finish setting up** naming the next
+step, such as **Next step: connect the Chrome extension**. The sign-in
 screens don't offer it, since you still need to sign in, and neither do the
 organization pick or the step that sets up your account.
 
@@ -29,15 +30,16 @@ reopens by itself, from the first step, only when a new version of Blowhorn
 needs something your earlier setup did not do.
 
 - **Sign in:** one screen does the welcoming and the signing in: Major
-  Blowhorn says hello and asks for your papers. Sign in to your Blowhorn
-  account, or choose **Create account**.
+  Blowhorn says hello and tells you to sign in first. Choose **Continue in
+  your browser**, whether or not you have a Blowhorn account yet.
   The first screen also has **Watch the intro**, a short video from the Blowhorn
   YouTube channel. It does not play by itself, and the app asks YouTube for nothing
   until you press it.
 
-  Both open your browser and bring you straight back to the app. Create
-  account opens the sign-up page, and once you confirm your email the
-  app moves on by itself. Once you are signed in, setup goes straight on
+  The button opens Blowhorn's sign-in page in your browser. If you are new,
+  choose **Sign up** there. Either way, the browser brings you straight back
+  to the app; if you sign up with an email address, that happens once you
+  confirm it. Once you are signed in, setup goes straight on
   to setting up your account, with no **Next** to press; if your account
   belongs to more than one organization, it stops there for you to pick
   one.
@@ -84,7 +86,9 @@ needs something your earlier setup did not do.
   there is nothing to change. **Continue** moves on. The row of five steps
   across the top (Mission, Sign in, Browser, Profiles, First activity) shows
   where you are on every screen, and **Back** at the bottom left returns to
-  the screen before.
+  the screen you came from, and moves the keyboard to its title. Blowhorn keeps
+  the screens you have been through, so Back works the same after you quit and
+  reopen the app.
 - **Profiles:** Blowhorn shows what it found in each Chrome
   profile: the Google account, and the platform accounts signed in or
   saved there. Mark each Chrome profile and each account **in use** or
@@ -104,7 +108,9 @@ needs something your earlier setup did not do.
 
   Until an account is signed in on Blowhorn's profile, a message above the
   list says: in Blowhorn's Google Chrome window, sign in to the accounts
-  Blowhorn posts from. The list stays under it. **Open the window again**
+  Blowhorn posts from. Under it, "Report for duty in the new window." sits
+  above a checklist of the platforms Blowhorn posts to, each marked as it is
+  read signed in on that profile. The list stays under it. **Open the window again**
   reopens the last sign-in page Blowhorn opened, or the window itself. If
   that window does not open, Blowhorn says why beside the button. The app
   looks again about every 15 seconds, and when you come back to its window,
@@ -148,7 +154,13 @@ needs something your earlier setup did not do.
   left; **Continue** stays on screen while the install runs, reading
   **Installing…**, and if it takes longer than usual, **Start again** says
   so itself. A profile that already has the extension on needs nothing. One
-  ready profile you chose is enough to go on.
+  ready profile you chose is enough to go on. Once they are all ready, a
+  checked list names what you now have, and each line opens the page here
+  that introduces it.
+
+  On Windows, once a profile is ready, this screen also says where to look
+  if you don't see Blowhorn's icon by the clock. See
+  [Keep the icon in sight](/docs/how-to/set-up/install-on-windows-preview/#keep-the-icon-in-sight).
 
   If Google Chrome is on this computer but has never
   been opened, setup stops on its own screen before the welcome, and
@@ -171,10 +183,14 @@ needs something your earlier setup did not do.
   [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/).
 - **First activity:** pick a platform to start with. Platforms with an
   account you signed in to come first, and the rest say they need an account
-  first. Then add a sample activity for that platform: each one says what it
-  does, when it runs and what it needs, and **Add** puts it in Activity held,
-  off, until you turn it on. **See every sample activity** opens the full
-  list. Or choose **Start from New activity** to make your own with that
+  first, also when you come back to setup at this step. Then add a sample
+  activity for that platform: each one says what it does, when it runs and
+  what it needs. **Add** saves it on or off as the Starts column of
+  [Sample activities](/docs/reference/sample-activities/) says, and the line
+  under **Add** says which: a sample that starts on, such as Weekly report or
+  Accept invitations, runs on its schedule, and one that publishes or sends
+  waits in Activity held, off, until you turn it on. **See every sample
+  activity** opens the full list. Or choose **Start from New activity** to make your own with that
   platform already picked. **Skip for now** finishes guided setup, and Home
   won't ask for a first activity again. See
   [Sample activities](/docs/reference/sample-activities/).
@@ -215,14 +231,19 @@ nothing here.
   an error; signed in with the extension not ready yet, it shows **Finish
   setting up** and the same one button. When you are signed in, the account
   button stays usable, so you can still sign out or open the docs.
+
+  After setup, if Blowhorn can't check your sign-in or the Chrome extension,
+  Home and the menu bar say so, for example **Couldn't check your sign-in**.
+  You haven't been signed out, and there is nothing to set up again. Blowhorn
+  keeps trying by itself; to try at once, choose **Try again** on Home.
 - **It checks for real:** the lock reads your actual sign-in and extension
   state each time you come back to the window, so signing out later locks it
   again until you sign back in. The extension counts as ready once it's
   turned on in at least one Chrome profile, set to install by your
   organization's policy, or answering. Getting ready never adds the
   extension twice: once Chrome is set to add it, it writes nothing again.
-- **Open it again any time:** choose **guided setup** at the bottom of
-  Settings.
+- **Open it again any time:** choose **Guided setup** on Settings' **Setup**
+  page.
 - **Missing tools come first:** if Blowhorn's own tools aren't set up on this
   computer yet, the Setup screen shows first. See
   [Install the app](/docs/how-to/set-up/install-the-app/).

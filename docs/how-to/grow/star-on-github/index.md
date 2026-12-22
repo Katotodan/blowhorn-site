@@ -67,6 +67,13 @@ everywhere else. Starring your own repository is ordinary on GitHub, so
 there is no self-exclusion: leave that profile out with `--exclude`
 when you do not want it.
 
+Before a live run stars anything, Blowhorn
+[checks that the token signs in as the GitHub account the profile records](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts).
+A profile that check stops stars nothing, and the other profiles still
+run. In the summary table its status is a few words, such as
+`error: wrong account`. The `Error processing profile` line above the
+summary gives the reason in full, once, and the run's record keeps it.
+
 ## Already starred is not an error
 
 A repository the profile already starred is counted apart, never
@@ -77,6 +84,16 @@ when at least one repository was confirmed and every attempted
 repository was confirmed by at least one profile; a `--dry-run` never
 fails for confirming nothing, only when it could not produce a preview
 for any profile at all.
+
+## Your reaction caps
+
+A star counts as a reaction toward your risk profile's caps. Before each
+repository after the first, the run checks what is left of the profile's
+hourly and daily reaction caps, counting the stars it has already sent.
+At a cap it stops, says `GitHub: holding the repositories not reached for
+a later run`, and its summary's status reads `held for a later run` with
+the reason. Run the same command later to star the rest; repositories
+already starred are counted apart and never starred twice.
 
 ## A 404 that means the token, not the repository
 

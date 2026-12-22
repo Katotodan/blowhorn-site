@@ -37,34 +37,70 @@ Requires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.
    from the Start menu.
 
 The app is installed in `%LOCALAPPDATA%\Programs\blowhorn-desktop` (for
-example `C:\Users\me\AppData\Local\Programs\blowhorn-desktop`).
+example `C:\Users\me\AppData\Local\Programs\blowhorn-desktop`). The per-user
+uninstall entry records the installed folder as `InstallLocation`.
+
+### Install without opening the app
+
+To install on a computer you set up from a script, run the installer with
+`/S`, a capital S. It installs for your user only, shows no window, and does
+not open Blowhorn when it finishes. In PowerShell, in the folder you saved it
+to:
+
+```powershell
+Start-Process -Wait -FilePath .\Blowhorn-<version>-x64-setup.exe -ArgumentList '/S'
+```
+
+If Blowhorn is open, `/S` closes it without asking and leaves it closed:
+open it from the Start menu when you want it again.
+
+In Git Bash, write `//S` instead of `/S`. Git Bash turns an argument that
+starts with a single `/` into a Windows path, so `/S` reaches the installer
+as `S:/`: the installer then runs as a normal install and opens Blowhorn when
+it is done.
+
+```bash
+./Blowhorn-<version>-x64-setup.exe //S
+```
 
 The release also carries `Blowhorn-Preview.cer`, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
 the release notes. You do not need to import it to install.
 
+## Keep the icon in sight
+
+Blowhorn's icon sits in the notification area, near the clock on your
+taskbar. Windows decides whether a new icon shows there or waits under
+**Show hidden icons**, and Blowhorn cannot change that for you. If you don't
+see the icon:
+
+1. Choose **Show hidden icons** (the **^** arrow near the clock).
+2. Drag the Blowhorn icon onto the taskbar.
+
+If you would rather not drag it, on Windows 11 open **Settings** >
+**Personalization** > **Taskbar** > **Other system tray icons** and turn on
+Blowhorn. If the icon is in neither place, check that **Show in the
+notification area** is on in Blowhorn's own Settings.
+
 ## Run the `blowhorn` command
 
-The installer does not put `blowhorn` on your `PATH` yet, so a terminal does
-not know the command by its name. The program is in the app's own folder:
-
-```
-%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe
-```
-
-Every `blowhorn ...` command on this page means that program. To run it by
-its short name in PowerShell, give it an alias first:
+Setup makes `blowhorn` work by its name in any new terminal. When you press
+**Continue** on setup's Getting ready screen, Blowhorn adds the folder that holds
+the command to your user `PATH`. The installer itself does not. A terminal that was
+already open does not know the command yet: open a new one.
 
 ```powershell
-Set-Alias blowhorn "$env:LOCALAPPDATA\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe"
 blowhorn --version
 ```
 
-The alias lasts until you close that PowerShell window. To have it in every
-new window, add the `Set-Alias` line to your PowerShell profile (`notepad
-$PROFILE` opens it, and offers to create it if there is none).
+Before you have pressed **Continue** in setup, run the program by its full path. In
+PowerShell:
 
-In Command Prompt, or without the alias, run it by its full path:
+```powershell
+& "$env:LOCALAPPDATA\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe" --version
+```
+
+In Command Prompt:
 
 ```
 "%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe" --version
@@ -87,7 +123,11 @@ is the one the command and the service read, and the other way round.
   carries on by itself once it is done. If its button does not open Google
   Chrome, the screen says so: open it from the Start menu, then come back to
   Blowhorn. The welcome screen and its sign-in
-  button come after. The tray icon is drawn white on a dark
+  button come after. Sign-in opens in Google Chrome, whatever your default
+  browser is (Microsoft Edge included): Blowhorn works through Chrome, so
+  that is where your Blowhorn session belongs. Only a computer with no
+  Google Chrome opens sign-in in the default browser, and Blowhorn says so
+  when it does. The tray icon is drawn white on a dark
   taskbar and black on a light one, so it can be seen.
 - The app registering its Chrome connection and its start-at-sign-in task for
   your user when it starts, with no extra step from you, and the uninstaller
@@ -124,10 +164,18 @@ is the one the command and the service read, and the other way round.
 
   These were tried on one Windows 11 computer before sign-in; the ones that
   read your account are not yet tried against a real account on Windows.
+- Signing a profile in to Bluesky and YouTube (`blowhorn profile auth`), which
+  the Profiles screen runs: saving a Bluesky app password, which Bluesky
+  checks before it is stored; making one from the bsky.app sign-in in the
+  profile's Google Chrome profile (`--from-chrome`, and the same step when you
+  confirm the accounts in setup); and giving or taking back YouTube's consent,
+  which opens Google's page in your browser. A preview (`--dry-run`) answers
+  for every platform. Tested against stand-ins for Bluesky and Google, not yet
+  against a real account on Windows.
 - Making a support package with `blowhorn diagnostics bundle`, to keep when you
   ask for help. It needs two folders: `--log-dir`, the logs to read, and
-  `--output`, a new folder to create (it must not exist yet). In PowerShell,
-  with the alias above:
+  `--output`, a new folder to create (it must not exist yet). In
+  PowerShell:
 
   ```powershell
   blowhorn diagnostics bundle --log-dir "$env:LOCALAPPDATA\Blowhorn\home\data\logs\machine" --output "$env:USERPROFILE\Desktop\blowhorn-support"
@@ -147,18 +195,21 @@ is the one the command and the service read, and the other way round.
 
 - The `blowhorn`, `blowhorn-axi` and `blowhorn-mcp` commands in any new
   terminal. When you press **Continue** in setup, the app adds its own folder,
-  `%LOCALAPPDATA%\Programs\Blowhorn\resources\engine\bin`, to your user
+  `%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin`, to your user
   `PATH` (never the computer-wide one), and keeps it there on every start.
   Terminals already open keep their old `PATH`: open a new one. Removing the
   app takes the folder off your `PATH` again. `npx blowhorn-axi` finds the
   same `blowhorn-axi.exe`, with or without the `PATH` entry. Built and tested
-  elsewhere, not yet tried on a real Windows computer.
+  elsewhere, not yet tried on a real Windows computer. The npm package
+  `blowhorn-mcp` installs on Windows from its next release; the release before
+  it lists only macOS, so npm refuses it there with `EBADPLATFORM`.
 
 ## What does not work yet
 
-- Capturing a Slack sign-in for a profile (`blowhorn profile auth --platform
-  slack`): it opens Chrome, so it waits on the Chrome extension below. Capture
-  it on macOS; the Windows app then uses it.
+- Signing in by hand in Chrome (`blowhorn profile auth --platform x`,
+  `linkedin` or `reddit`) and capturing a Slack sign-in (`--platform slack`):
+  they open Chrome through the extension, so they wait on the Chrome extension
+  below. Capture a Slack sign-in on macOS; the Windows app then uses it.
 - Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
   Windows engine does not answer says so plainly, points you to
   `blowhorn --help` for the ones it does, and changes nothing.
@@ -186,21 +237,28 @@ is the one the command and the service read, and the other way round.
   **Copy details for support** copies the command that failed, the Blowhorn
   version, the exit code and the reason; it leaves out tokens, email addresses
   and your user folder's name.
+- New order filling in the page you have open in Chrome. The app asks the
+  Blowhorn extension for Chrome's front tab (`blowhorn chrome active-tab`) over
+  the same connection `extension-status` says hello on. It is tested against a
+  stand-in for the extension, not yet a real Chrome. When nothing answers, the
+  command says the extension is not connected and why, and New order opens
+  empty for you to paste a link.
 - From the app on Windows, these are not available yet:
 
   - the first-run setup command (`blowhorn setup`), which assumes a Unix shell
   - installing the extension in every Chrome profile
     (`chrome extension-install --all-profiles`)
-  - the front tab (`chrome active-tab`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
-  - signing in to a platform (`blowhorn profile auth`)
   - collecting analytics
   - a dry run of a post (`blowhorn post --dry-run`)
+- Blowhorn's desktop, a macOS desktop (Space) of its own for Blowhorn's
+  Chrome window, is a Mac feature that no Windows preview adds. Settings on
+  Windows does not offer it, and `blowhorn chrome spaces-setup` answers
+  "Spaces setup needs macOS" and changes nothing. On Windows, Blowhorn's
+  Chrome window works beside your tabs.
 - The tray icon, notifications and every screen after sign-in: nobody has yet
   checked them on a real Windows computer. Tell us what you see.
-- `blowhorn` as a command on your `PATH`: the installer adds nothing to it
-  yet. See [Run the `blowhorn` command](#run-the-blowhorn-command).
 - Windows Store packaging and a publisher-signed installer.
 
 ## Send a support package
@@ -213,7 +271,7 @@ with one of those, make the package and write to
 [support@blowhorn.ai](mailto:support@blowhorn.ai) or use the form at
 [blowhorn.ai/support](https://blowhorn.ai/support/).
 
-In PowerShell, with the alias above:
+In PowerShell:
 
 1. Make the package and read it back. Neither command uploads anything.
 
@@ -281,19 +339,65 @@ back on. `blowhorn service uninstall` removes the task altogether.
 
 ## Update and remove
 
-To update, quit Blowhorn from its tray icon, download the newer installer
-from the [download page](https://blowhorn.ai/download/) and run it over the
-old one; your data stays in your Blowhorn account. If Blowhorn is still open,
-the installer waits at "Installing, please wait..." and opens a second,
-small dialog, "Blowhorn is running. Click OK to close it. If it doesn't close,
-try closing it manually.", that can sit
-behind the progress window. Choose **OK** and the install carries on. The
-installer reopens Blowhorn when it is done. The app keeps its own settings on
+Blowhorn checks for a newer Windows release when it starts and every few
+hours. When one exists, the Settings badge, a prompt at launch and **File,
+Check for Updates** name the version, and **Update now** installs it in
+place. A copy installed from the Microsoft Store is updated by the Store and
+offers nothing itself.
+
+**Update now** downloads the installer and refuses it unless it is the file
+the release published: its sha256 must equal the one GitHub states for it, its
+signature must be intact and be the signature of the Blowhorn you are running,
+and its version must be the one offered and newer than yours. It also fetches
+the installer of the version you run, so there is a way back. It then asks
+whether to quit (as any quit does), stops the background service at a safe
+point, quits, runs the installer silently and reopens Blowhorn. If the new
+version does not report that it started within 90 seconds, or the installer
+fails, the previous version's installer runs and reopens that version. Either
+way a failure is shown in the update window when Blowhorn opens, saying whether
+your previous version was restored. Blowhorn then deletes both downloaded
+installers. Your data stays in your Blowhorn account.
+
+Before it quits, Blowhorn waits up to 20 seconds for the update helper to
+report that it started. If it does not, Blowhorn stays open, starts its
+background service again and says that nothing was installed; **Update now**
+can be tried again. The helper keeps a step log, `update.log`, in the update's
+folder under the update cache until the next launch removes it.
+
+**Windows 3.0.30 cannot update itself in the app.** Its helper never runs, so
+**Update now** quits Blowhorn and installs nothing. Update from 3.0.30 by hand:
+download the newer installer from the [download page](https://blowhorn.ai/download/)
+and run it over the old one, as below. In-app updates work again from the
+version after 3.0.30.
+
+If you prefer to update by hand, quit Blowhorn from its tray icon, download the
+newer installer from the [download page](https://blowhorn.ai/download/) and run
+it over the old one. If Blowhorn is still open,
+the installer asks "Blowhorn is running. Click OK to close it. If it doesn't
+close, try closing it manually." in a small dialog in front of its progress
+window. Choose **OK** and the install carries on, or **Cancel** to keep the
+version you have. The installer closes every Blowhorn program, including the
+one Chrome starts for the extension, and reopens Blowhorn when it is done. If
+one keeps coming back after it is closed, the installer says so within about
+half a minute, stops before it changes any files and exits with code 2; close
+what restarts it and run the installer again. If the installer is closed or
+ended before it finishes, including with **End task** when it stops
+responding, the version you had comes back by itself within a minute and opens
+again, with its entry under **Installed apps**; run the installer again to
+update. If the computer restarts partway through, run the installer again. The app keeps its own settings on
 this computer in `%APPDATA%\Blowhorn` (for example
 `C:\Users\me\AppData\Roaming\Blowhorn`). Earlier previews kept them in
 `%APPDATA%\Blowhorn Dev`: the first time a newer preview opens, it copies them
 across, so you are not asked to set up again, and it leaves the old folder as
 it is.
+
+The Blowhorn Chrome extension's side panel reads which Blowhorn profile each
+Chrome profile is linked to, whether setup is finished and your Cast
+characters setting from `%LOCALAPPDATA%\Blowhorn`, where the app writes them.
+Earlier previews wrote them to `.local\share\blowhorn` in your user folder,
+where the side panel never found them, so it showed no link. After you update,
+the app writes them to the right folder when it next opens and finds the
+extension connected; the old folder is no longer used.
 
 Earlier previews also kept the engine's settings and logs for the app in a
 `home` folder inside that app folder, apart from the ones the background
@@ -304,6 +408,13 @@ It never replaces a file already there: where both had a `.blowhorn.yaml`, the
 one in `%LOCALAPPDATA%\Blowhorn\home` stays, and the app's earlier copy is left
 in `%APPDATA%\Blowhorn Dev\home` for you to compare. To remove Blowhorn, open **Settings, Apps,
 Installed apps**, choose **Blowhorn** and **Uninstall**. The uninstaller
-removes the app, its Chrome connection and its start-at-sign-in task, and
-leaves your data folder alone.
+removes the app, its Chrome connection, its start-at-sign-in task and its
+`blowhorn://` link handler, and leaves your data folder alone. It first ends Blowhorn's programs, including
+the one Chrome starts for the extension. If one keeps coming back, the
+uninstaller says so, leaves the app installed and exits with code 2; close what
+restarts it and run it again.
+
+The `resources` folder inside the install folder holds `LICENSE`, Blowhorn's own
+license, and `THIRD-PARTY-NOTICES.txt`, the license notice for the one
+Windows-only component this build adds (`uds_windows`).
 

@@ -4,8 +4,14 @@
 
 
 
-Every command, the flags they share, and how a profile is resolved. Each command's flags and
-examples are on [its own page](#command-pages).
+The `blowhorn` command does in a terminal what the app does in its window: queue
+and publish posts, run and schedule activities, pause them, and read what
+happened. Use it for scripts, for scheduled work, or to let an AI agent give the
+orders. Setup adds it to your computer, and it uses the same account, profiles
+and Chrome mappings as the app. Start with `blowhorn --help`.
+
+This page covers every command, the flags they share, and how a profile is
+resolved. Each command's flags and examples are on [its own page](#command-pages).
 
 > **The Major says:** "Your agent gives the order. I carry it out. Once."
 
@@ -25,7 +31,7 @@ Use `blowhorn -h` (or `blowhorn --help`) to view help and command examples.
 
 This is a standing rule, not a one-off pass. Every registered command must expose a non-empty description and an examples epilog containing at least one example that runs that very command, and no two commands may share a description or an examples block; no test checks that part now. Every example in every epilog must name a real command and real flags, and `every_help_example_names_a_real_command_and_real_flags` (`engine/rust/cli/src/native/help.rs`) fails when one does not. A new command must not ship without contextual help and examples.
 
-The `blowhorn` command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. A command it does not answer yet is refused by name in the app's engine; in a source checkout it is handed to the Python engine in the checkout's virtualenv, which `tools/install.sh` creates (`pip install -r engine/requirements.txt` fills a fresh one). That hand-off, and the Python engine with it, is being retired.
+The `blowhorn` command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. It is the only engine, in the app and in a source checkout alike: a case it does not answer is refused by name before anything is written, never handed to another program.
 
 Global flags (available on all commands):
 
@@ -108,14 +114,15 @@ and checked against it, so a page says what `--help` says.
 | Command | What it does |
 | --- | --- |
 | [`blowhorn accept`](/docs/reference/cli/accept/) | Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each. |
-| [`blowhorn analytics`](/docs/reference/cli/analytics/) | blowhorn analytics: activities, activity, history, import-exports, operations, pages. |
+| [`blowhorn analytics`](/docs/reference/cli/analytics/) | blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts. |
 | [`blowhorn approvals`](/docs/reference/cli/approvals/) | blowhorn approvals: approve, deny, list. |
-| [`blowhorn auth`](/docs/reference/cli/auth/) | blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization. |
+| [`blowhorn auth`](/docs/reference/cli/auth/) | blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, signup, status, switch-organization. |
 | [`blowhorn chrome`](/docs/reference/cli/chrome/) | blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap. |
 | [`blowhorn classify-url`](/docs/reference/cli/classify-url/) | Say what a link is, by the platform rules the engine keeps. |
 | [`blowhorn comment`](/docs/reference/cli/comment/) | Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags. |
 | [`blowhorn communities`](/docs/reference/cli/communities/) | List the subreddits a profile's Reddit account has joined, as kept on this computer. |
 | [`blowhorn config`](/docs/reference/cli/config/) | blowhorn config: get, path, set, show. |
+| [`blowhorn connect`](/docs/reference/cli/connect/) | Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining th... |
 | [`blowhorn content`](/docs/reference/cli/content/) | blowhorn content: approve, delete, get, list, posts, save. |
 | [`blowhorn desktop`](/docs/reference/cli/desktop/) | blowhorn desktop: activity-kinds, build, install, start, status, update-channel. |
 | [`blowhorn diagnostics`](/docs/reference/cli/diagnostics/) | blowhorn diagnostics: bundle, bundle-preview, case-prepare, case-send. |
@@ -124,13 +131,14 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn follow`](/docs/reference/cli/follow/) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn github`](/docs/reference/cli/github/) | blowhorn github: squatters. |
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
+| [`blowhorn mentions`](/docs/reference/cli/mentions/) | blowhorn mentions: get, set. |
 | [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: members. |
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
 | [`blowhorn post`](/docs/reference/cli/post/) | Publish pending posts or amplify existing content across supported platforms. |
 | [`blowhorn profile`](/docs/reference/cli/profile/) | blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify. |
 | [`blowhorn report`](/docs/reference/cli/report/) | Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). |
 | [`blowhorn risk`](/docs/reference/cli/risk/) | blowhorn risk: grid, set, show. |
-| [`blowhorn schedule`](/docs/reference/cli/schedule/) | blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why. |
+| [`blowhorn schedule`](/docs/reference/cli/schedule/) | blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why. |
 | [`blowhorn service`](/docs/reference/cli/service/) | blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update. |
 | [`blowhorn setup`](/docs/reference/cli/setup/) | Set up Blowhorn on this computer, safely and repeatably. |
 | [`blowhorn slack`](/docs/reference/cli/slack/) | blowhorn slack: delete, edit, profiles, react, send, whoami. |
@@ -156,7 +164,7 @@ and checked against it, so a page says what `--help` says.
   last read of the plan failed when it did
 - `auth login` signs you in to [Blowhorn](https://cloud.blowhorn.ai) in your browser (Blowhorn's native client
   sign-in: Blowhorn sends the browser straight back to 127.0.0.1 with a one-time code redeemed with a PKCE
-  verifier, with no consent page). Pass `--sign-up` to open the sign-up page instead if you are new - see [Create
+  verifier, with no consent page). Pass `--signup` to open the signup page instead if you are new - see [Create
   a Blowhorn account](/docs/how-to/set-up/create-an-account/). It keeps a `purpose=blowhorn` Blowhorn API token in
   the macOS Keychain (revoking the one the previous sign-in kept) and reads your plan once, sending an account
   without Blowhorn straight to Blowhorn to start the beta. `--no-browser` prints the address instead of opening
@@ -235,7 +243,7 @@ A spool in any other log directory is left in place and reported as kept, with i
 run is a refusal too, and an unreadable `engine.json` is listed as not checked. `--dry-run` lists every item and
 removes nothing; `--json` emits one object (`ok`, `error`, `dry_run`, `purge`, `platform`, `refusals`,
 `not_checked`, `items` with a `result` each, `kept`, `unsynced_runs_given_up`, `unsynced_runs_kept`,
-`discard_unsynced_runs`, `store_touched: false`); `--bin-dir` and `--venv-dir` mirror `tools/install.sh`'s.
+`discard_unsynced_runs`, `store_touched: false`); `--bin-dir` mirrors `tools/install.sh`'s, and `--venv-dir` names the virtualenv an older installer created.
 
 `./tools/uninstall.sh` at the checkout root (and `make cli-uninstall`) runs the same
 Rust command without Python or a venv, reading
@@ -362,7 +370,7 @@ waiting between confirmed profiles as `send` does), and share `send`'s exit code
 
 `blowhorn-axi` is the agent interface to those writes, installed next to `blowhorn` by `tools/install.sh` ([its
 reference](/docs/reference/cli/blowhorn-axi/)). The installed launcher runs the engine binary (`blowhorn axi`);
-`BLOWHORN_FRONT_DOOR=python`, or no binary, runs the Python module. It runs `blowhorn slack … --json` and prints
+with no binary built it names the build command and exits 127. It runs `blowhorn slack … --json` and prints
 TOON with a `help[]` of next commands:
 
 - `blowhorn-axi` (home: `count`, `session_ready` and each profile's `slack_auth`)
@@ -424,14 +432,17 @@ are colorized; `--json` always returns the unchanged machine-readable result,
 and setting `NO_COLOR` disables terminal color.
 
 `blowhorn desktop start` records the spawned pid (and its log path) under
-`data/logs/desktop/.desktop-start` in the checkout and refuses a second start while
+`data/logs/machine/desktop/.desktop-start` (or `data/logs/accounts/<id>/desktop/.desktop-start` when signed in) in the checkout and refuses a second start while
 that pid is still alive, reporting the existing pid and log path and exiting
 non-zero. `--log-dir` moves the log file and never that record, so a second
 start with a different `--log-dir` is refused the same way. `--wait` records
 this process instead and clears the record when the app exits. A claim whose
 pid is dead is ignored and rewritten. If the pid is alive but no longer the
 desktop app (a reused pid after an unclean kill), the refusal names the file to
-delete: remove `data/logs/desktop/.desktop-start` and start again.
+delete: remove that file and start again. `--wait` creates only the folder holding that
+record, never the log folder, so a log folder it cannot create does not stop it. If the record
+cannot be written after a detached start, the app and everything it started are stopped and the
+command fails (macOS and Linux; on Windows only the failure is reported).
 
 Command → supported platforms (central mapping):
 
@@ -444,7 +455,7 @@ Command → supported platforms (central mapping):
 | `source` | `github` |
 | `unfollow` | `bluesky` |
 | `comment` | `reddit`, `linkedin`, `bluesky`, `all` |
-| `analytics` | `linkedin`, `x`, `bluesky`, `all` |
+| `analytics` | `linkedin`, `x`, `youtube`, `bluesky`, `all` |
 | `report` | `all` |
 | `find` | `bluesky`, `github`, `reddit`, `all` |
 | `profile` | `linkedin`, `x`, `reddit`, `slack`, `bluesky`, `all` |
@@ -494,6 +505,8 @@ own command's activity of the table, so a `github` schedule activity is a `follo
 
 `--profile all` is supported for `post`, `accept`, `follow`, `unfollow`, `comment`, `analytics`, `report`, and `find`, and is always treated as an alias expansion (never a concrete profile).
 
+GitHub shows a repository's `stargazers` and `watchers` (`subscribers`) only to its admins and collaborators. For another account a run prints `not listed` for each withheld list, exits 1, and goes on to the other repositories and audiences.
+
 `blowhorn source` collects people into your account. `--platform github` requires at least one repeatable `--repo` (`owner/name`) and takes `--audience` (default `stargazers`: `owner`, `contributors`, `forks`, `stargazers`, `watchers`, `subscribers`, `issues`, or `all` only when you type it), and `--platform all` is rejected. `--limit` caps how many people a run examines; omitted, there is no cap. Once that many have been examined the run stops without pulling another login. A `--repo` that is blank, or that is not a single `owner/name` (a URL included), is rejected by name.
 
 A GitHub run lists that audience with the profile's stored `GH_TOKEN` and upserts one `github_contacts` activity per login. `--dry-run` lists the audience, fetches no commit patches, and writes nothing. Email addresses are not printed. `source` is not a scheduled command, and it does not accept `--profile all`.
@@ -542,7 +555,7 @@ blowhorn schedule delete 7 --json
 blowhorn desktop status --json
 blowhorn service status --json
 blowhorn service install --dry-run
-blowhorn service tick-now --follow
+blowhorn service start --dry-run
 blowhorn service cancel --dry-run
 blowhorn service adopt --by file --dry-run
 blowhorn service stop --json
@@ -575,9 +588,7 @@ way it went - `Excluding profiles: …` when the list is applied, `Ignoring conf
 first line either way, so a run could announce excluding a profile it was about to process.
 
 `blowhorn follow` folds its target-owned auto-exclusion into the same list, so an explicit
-`--profile` overrides that too. Multi-platform commands that filter per profile inside
-`browser.iterate_profiles` are the exception: those exclusions always apply, and that command
-says so plainly.
+`--profile` overrides that too.
 
 Profile workflows:
 
@@ -601,6 +612,7 @@ printf '%s\n' "$APP_PASSWORD" | blowhorn profile auth --platform bluesky --profi
 blowhorn profile auth --platform bluesky --profile your-profile --from-chrome  # makes the app password from the bsky.app sign-in in the mapped Chrome profile, checks it and stores it
 blowhorn profile auth --platform bluesky --profile your-profile --from-chrome --dry-run  # checks the bsky.app sign-in in the mapped Chrome profile and sends nothing
 blowhorn profile auth --platform youtube --profile your-profile  # the Data API consent in your browser, with your own OAuth client; nothing stored if you refuse
+blowhorn profile auth --platform instagram --profile your-profile  # a new Instagram Graph access token, stored only once Instagram answers with it; never printed
 blowhorn profile auth --platform reddit --profile all --exclude ""
 blowhorn profile auth --all
 ```

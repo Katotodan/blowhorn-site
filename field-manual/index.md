@@ -1,6 +1,6 @@
 # The Field Manual: what the feeds reward, and what gets you benched
 
-> We've lost more profiles so you don't have to. Here is what every feed told us, in its own words, and what we learned the hard way.
+> We&#39;ve lost more profiles so you don&#39;t have to. Here is what every feed told us, in its own words, and what we learned the hard way.
 
 
 ## A word from the Major
@@ -34,7 +34,7 @@ These were hard-won battles. This manual passes along that value so you can clai
 
 Blowhorn was built around these lessons. It types at human speed with random pauses, clicks a public action once and never retries it on a guess, hands every CAPTCHA and two-factor prompt to you, and skips LinkedIn invitations that LinkedIn flags as risky ([How Blowhorn paces itself](/docs/explanation/reliability-and-anti-bot-design/), [Why flagged invitations are skipped](/docs/explanation/invitation-safety/)).
 
-None of that makes a behavior allowed. The rules govern what an account does, not which software clicks. Running in your own browser keeps your passwords on your computer; it doesn't make a pod a good idea. The [action matrix](/field-manual/action-matrix/) shows which Blowhorn actions are safe, which need care and which are risky on each platform.
+None of that makes a behavior allowed. The rules govern what an account does, not which software clicks. Running in your own browser means no vendor server logs in as you; it doesn't make a pod a good idea. The [action matrix](/field-manual/action-matrix/) shows which Blowhorn actions are safe, which need care and which are risky on each platform.
 
 Curious what sites can see about your browser? Run the free check at [Blowhorn Tells](https://tells.blowhorn.ai/). It shows what a page can read, not what a platform will decide.
 
@@ -49,4 +49,5 @@ Those controls live in Blowhorn's side panel instead. The side panel opens only 
 Chrome's debugger is attached just before the first click or keystroke and released right after the last one, once per run, with no attach and detach cycles in between. The debugger bar shrinks the page's `innerHeight`, and flickering it on and off is worse. Blowhorn never uses the `--silent-debugger-extension-api` flag to hide that bar.
 
 Blowhorn posts to LinkedIn, X, Reddit, Hacker News, Bluesky, Slack, GitHub, YouTube and more, on your computer ([Platforms](/docs/reference/platforms/), [System requirements](/docs/reference/requirements/)). The page on Facebook, Instagram, TikTok, Threads and Mastodon is general education only: Blowhorn doesn't post to them.
+
 

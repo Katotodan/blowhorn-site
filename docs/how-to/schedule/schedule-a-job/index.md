@@ -14,7 +14,7 @@ Open **Activity** in the rail and switch to its **Routines** view. It opens on a
 day in the month opens that day, and the day view becomes the one it
 remembers.
 
-To add one, press the round **+** button in the lower right (or ⌘N) and under When to
+To add one, press the round **+** button in the lower right (or ⌘N, Ctrl+N on Windows) and under When to
 march choose **Repeat it?** and a standing order, or click a free time in the day or
 week calendar to start one at that time. A standing order opens the routine editor on
 the profiles you picked, and runs on one platform, so pick only one under Dispatch to.
@@ -30,7 +30,20 @@ stores it. `blowhorn schedule save` does the same when your change names no plat
 and prints one line saying it did.
 
 Before you save it, **Dry fire** in the editor rehearses the routine as you have it and
-stops before acting, so nothing is sent or changed.
+stops before acting, so nothing is sent or changed. Closing the editor stops it. It works
+for every command the editor offers, with two limits:
+
+- A routine that posts to Hacker News is refused, one on "all" platforms included:
+  rehearsing it would sign in to Hacker News.
+- On Windows, the editor offers Dry fire only for a command that Windows runs, which for
+  now is the report. For any other command the button is not shown.
+
+Some routines are rehearsed in Google Chrome, signed in as the profile: posts for
+LinkedIn, X or Reddit, accept, withdraw, and an invite that reads your LinkedIn
+connections.
+
+A follow routine for GitHub lists who it would follow. One for Bluesky, X or "all"
+platforms checks the routine and its profiles and lists no one.
 
 To move a job, drag its next time to another time. Only the next one moves, and
 only to a time still ahead; the dashed times after it follow on their own. From
@@ -49,27 +62,29 @@ day risks the account. `blowhorn schedule why <activity>` says when a series
 has stopped; give the job a new time, as above, to restart the series with a
 fresh set of retries.
 
-If you have no routines yet, the screen offers "add sample routines…" instead. It shows
+If you have no routines yet, the screen offers "Add sample routines…" instead. It shows
 each starter routine with its character, what it does and when it runs. Tick the ones
-you want, then add them. A starter routine can be ticked only once the platform it needs
-is connected to its profile; until then it says which connection to make. When
+you want, then press the button that counts them, such as "Add 2 routines". A starter
+routine can be ticked only once the platform it needs is connected to its profile; until
+then it is grayed out and says which connection to make, such as "Connect LinkedIn to turn this on". When
 Blowhorn can't read your connections, it says so instead and nothing can be ticked
 until a later read sees them. Starter
 routines are added to what you have, and they never replace or edit routines you
 already set up.
 
-A starter routine that was added is greyed out for the rest of that
-visit, so adding again never makes a second copy; if an add stops partway, the ones
+A starter routine that was added is grayed out for the rest of that
+visit, so adding again never makes a second copy. If an add stops partway, the dialog
+says how many were added and why the next one was not; the ones
 that landed stay added and the rest can be ticked again. Once you have routines, the
-"add sample routines…" button stays in the Routines header, so you can add starter
-routines later; a starter routine you already have is greyed out there too. The
-"invite connections" starter routine invites to a preset company page; to invite to another
+"Add sample routines…" button stays in the Routines header, so you can add starter
+routines later; a starter routine you already have is grayed out there too. The
+"Invite connections to your page" starter routine invites to a preset company page; to invite to another
 page, open the routine after adding it and change its page.
 
 Open a job (click it, or focus it and press Enter) and its details appear in a
 dialog, a box over the screen. Open its **What**, **When** or **Rules** row to
 change it in place, or choose **Do it now** to run it without waiting for its
-time. The pill beside its title puts it **On hold** or back **In effect**. The title bar's **On watch** / **Off watch** switch is that routine's own duty hold. With "dry fire" on, a run rehearses the routine and claims nothing. When the account is not connected, the preview says the activity is blocked and why, in the same words a real run would meet.
+time. The pill beside its title puts it **On hold** or back **In effect**; the switch on its row in the list does the same. With **Dry fire** on, a run rehearses the routine and claims nothing. When the account is not connected, the preview says the activity is blocked and why, in the same words a real run would meet.
 
 ## From the command line
 
@@ -153,6 +168,12 @@ excluded one for that job only.
 Each job runs the same command you would type for that activity (`blowhorn report
 --profile all --platform all ...`), and its log, under `<log-dir>/scheduler/` as
 `schedule-activity<N>-<date>-<time>.log`, reads like that command's own output.
+A `follow` job on every platform is the one exception: that line cannot be typed by hand, so the job runs Bluesky,
+GitHub and X in turn, each for the profiles that have an account there, and fails with the reason in its log (and as
+`Last Error`) when none of its profiles has one.
+`schedule get <N>` names the last run's log as `Last Log Path` on the computer
+that ran it, for about two weeks after the run. It is blank anywhere else, and
+once that log has been deleted. An older log is still in that folder.
 Each pass also records its heartbeat so `blowhorn schedule status` can report
 it, and appends one line per pass to the run ledger. When the pass cannot reach your account it claims nothing,
 exits 3, and says so in one line.
