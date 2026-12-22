@@ -79,21 +79,32 @@
       <h2 id="users-title" class="display">Fewer tabs. More reach.</h2>
       <p class="body-lg muted">What users say after a launch or two.</p>
     </div>
-    {{- /* The first quote is the paper feature across the whole first row; the rest
-      are dealt as their own grid. Paper is last in their order, so the deal never
-      reaches it in the row under the feature. */}}
-    <ul class="proof-grid section-body">
-      {{- range $i, $t := . }}
-      <li class="proof-card{{ if eq $i 0 }} proof-card-feature card-paper{{ else }} {{ partial "card-variant.html" (dict "i" (sub $i 1) "grid" "proof-grid" "n" (sub (len $items) 1) "variants" (slice "card-stamp" "card-field" "card-plain" "card-paper")) }}{{ end }}">
-        {{- if $t.placeholder }}
-        <span class="proof-flag">Placeholder</span>
-        {{- end }}
-        <span class="proof-mark" aria-hidden="true">&ldquo;</span>
-        <blockquote class="body-lg">{{ $t.quote }}</blockquote>
-        <p class="proof-who">{{ partial "proof-who.html" $t }}</p>
-      </li>
-      {{- end }}
-    </ul>
+        {{- /* The first testimonial leads; the rest are narrow portrait slides.
+          JavaScript moves leadership to the hovered or active slide. */}}
+        <div class="proof-slider section-body" data-proof-slider>
+          <ul class="proof-slider-track">
+            {{- range $i, $t := . }}
+            <li class="proof-slide card-paper{{ if eq $i 0 }} is-active{{ end }}" data-proof-slide{{ if ne $i 0 }} aria-current="false"{{ else }} aria-current="true"{{ end }}>
+              {{- if $t.placeholder }}
+              <span class="proof-flag proof-slide-placeholder">Placeholder</span>
+              {{- end }}
+              {{- with $t.picture }}
+              <img class="proof-slide-image" src="{{ . | relURL }}" alt="" loading="lazy">
+              {{- end }}
+              <span class="proof-slide-company">{{ $t.company }}</span>
+              <div class="proof-slide-content">
+                <span class="proof-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote class="body-lg">{{ $t.quote }}</blockquote>
+                <p class="proof-who">{{ partial "proof-who.html" $t }}</p>
+              </div>
+            </li>
+            {{- end }}
+          </ul>
+          <nav class="proof-slider-nav" aria-label="Testimonial controls">
+            <button class="button button-secondary proof-slider-prev" type="button" data-proof-prev aria-label="Previous testimonial">Previous</button>
+            <button class="button button-secondary proof-slider-next" type="button" data-proof-next aria-label="Next testimonial">Next</button>
+          </nav>
+        </div>
   </div>
 </section>
 {{- else if eq $slot "closing" -}}

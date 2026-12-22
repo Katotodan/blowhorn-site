@@ -48,4 +48,6 @@
     {{- end -}}
     {{- $cycle := resources.Get "js/hero-cycle.js" | minify | fingerprint }}
     <script src="{{ $cycle.RelPermalink }}" defer></script>
+    {{- $proofSlider := resources.Get "js/proof-slider.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
+    <script src="{{ $proofSlider.RelPermalink }}" defer></script>
 {{ end }}
